@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://c08g3utggn206"]
+
+[ext_resource type="PackedScene" uid="uid://ddgu28ph6xkm" path="res://scenes/objects/plants/watering_particles.tscn" id="1_axu4e"]
+[ext_resource type="Script" uid="uid://b2h7u5bmip3x0" path="res://scenes/objects/plants/tomato.gd" id="1_vn5rf"]
+[ext_resource type="PackedScene" uid="uid://b5gnepc2w4a2y" path="res://scenes/objects/plants/flowering_particles.tscn" id="2_vn5rf"]
+[ext_resource type="PackedScene" uid="uid://buhnohe83m3tk" path="res://scenes/objects/plants/growth_cycle_component.tscn" id="3_i4hd5"]
+[ext_resource type="PackedScene" uid="uid://c8b33g2i7ff25" path="res://scenes/components/hurt_component.tscn" id="4_huvgt"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_83wcf"]
+load_path = "res://.godot/imported/farming_plants.png-30dadf00e6c01fe0b380c6a8bf67e96a.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wpajg"]
+size = Vector2(14, 11.5)
+
+[node name="Tomato" type="Node2D"]
+script = ExtResource("1_vn5rf")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -8.53333)
+scale = Vector2(1, 1.06667)
+texture = SubResource("CompressedTexture2D_83wcf")
+region_enabled = true
+region_rect = Rect2(0, 32, 16, 16)
+
+[node name="WateringParticles" parent="." instance=ExtResource("1_axu4e")]
+
+[node name="FloweringParticles" parent="." instance=ExtResource("2_vn5rf")]
+
+[node name="GrowthCycleComponent" parent="FloweringParticles" instance=ExtResource("3_i4hd5")]
+
+[node name="HurtComponent" parent="." instance=ExtResource("4_huvgt")]
+tool = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtComponent"]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_wpajg")

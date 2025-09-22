@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://c6c1j38j8l6qi"]
+
+[ext_resource type="Texture2D" uid="uid://6cbblal4bwbp" path="res://assets/game/Objects/Items/farming-Plants-items.png" id="1_bcuf1"]
+[ext_resource type="PackedScene" uid="uid://b73ufvrtrgv07" path="res://scenes/components/collectable_component.tscn" id="2_b1gti"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s5rqd"]
+radius = 9.17915
+
+[node name="EggplantHarvest" type="Sprite2D"]
+texture = ExtResource("1_bcuf1")
+region_enabled = true
+region_rect = Rect2(16, 80, 16, 16)
+
+[node name="CollectableComponent" parent="." instance=ExtResource("2_b1gti")]
+collectable_name = "eggplant"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectableComponent"]
+y_sort_enabled = true
+position = Vector2(0, -1)
+scale = Vector2(0.762598, 0.704865)
+shape = SubResource("CircleShape2D_s5rqd")
+debug_color = Color(0.655068, 0.517251, 0, 0.42)
+
+[connection signal="body_entered" from="CollectableComponent" to="CollectableComponent" method="_on_body_entered"]

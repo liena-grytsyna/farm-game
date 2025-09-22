@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3 uid="uid://8adrglw6iwlj"]
+
+[ext_resource type="Theme" uid="uid://20pejye2u4jv" path="res://scenes/ui/game_ui_theme.tres" id="1_e2vrk"]
+[ext_resource type="Script" uid="uid://btc2iaafgaxnu" path="res://scenes/ui/game_screen.gd" id="1_gkbp4"]
+[ext_resource type="PackedScene" uid="uid://dkfecn8w5rbdu" path="res://scenes/ui/inventory_panel.tscn" id="2_gkbp4"]
+[ext_resource type="PackedScene" uid="uid://bfd60nhyn6g31" path="res://scenes/ui/tools_panel.tscn" id="2_gusqm"]
+[ext_resource type="PackedScene" uid="uid://cmx0xmp7xfdx5" path="res://scenes/ui/day_and_night_panel.tscn" id="5_0kkfd"]
+
+[node name="GameScreen" type="CanvasLayer"]
+script = ExtResource("1_gkbp4")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_e2vrk")
+
+[node name="InventoryPanel" parent="MarginContainer" instance=ExtResource("2_gkbp4")]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.0
+
+[node name="ToolsPanel" parent="MarginContainer" instance=ExtResource("2_gusqm")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="DayAndNightPanel" parent="MarginContainer" instance=ExtResource("5_0kkfd")]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
